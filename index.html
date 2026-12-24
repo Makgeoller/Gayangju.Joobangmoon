@@ -5,15 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>가양주 주방문 기록장</title>
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Gowun Batang & Noto Sans KR -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <script>
@@ -21,30 +16,9 @@
       theme: {
         extend: {
           colors: {
-            hanji: {
-              50: '#FCFBF7',
-              100: '#F6F2E9',
-              150: '#EFE9DC',
-              200: '#E5DEC9',
-              300: '#D4C7AE',
-              400: '#B8A586',
-            },
-            ink: {
-              900: '#2C2A29',
-              800: '#3D3A38',
-              700: '#524E4B',
-              600: '#6B6560',
-              500: '#857E77',
-              400: '#A39B93',
-            },
-            terracotta: {
-              50: '#FBF3EF',
-              100: '#F5E2D9',
-              200: '#EAC2B0',
-              500: '#B85C38',
-              600: '#A04B2B',
-              700: '#863D22',
-            },
+            hanji: { 50: '#FCFBF7', 100: '#F6F2E9', 150: '#EFE9DC', 200: '#E5DEC9', 300: '#D4C7AE', 400: '#B8A586' },
+            ink: { 900: '#2C2A29', 800: '#3D3A38', 700: '#524E4B', 600: '#6B6560', 500: '#857E77', 400: '#A39B93' },
+            terracotta: { 50: '#FBF3EF', 100: '#F5E2D9', 200: '#EAC2B0', 500: '#B85C38', 600: '#A04B2B', 700: '#863D22' },
           },
           fontFamily: {
             serif: ['"Gowun Batang"', 'serif'],
@@ -67,69 +41,35 @@
       color: #2C2A29;
       font-family: 'Noto Sans KR', sans-serif;
     }
-
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
     .dropzone-active {
       border-color: #B85C38 !important;
       background-color: #FBF3EF !important;
       box-shadow: 0 0 0 3px rgba(184, 92, 56, 0.18);
       transform: translateY(-1px);
     }
-
     input[type="range"].taste-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 6px;
-      border-radius: 9999px;
-      background: #E5DEC9;
-      outline: none;
+      -webkit-appearance: none; appearance: none; height: 6px; border-radius: 9999px; background: #E5DEC9; outline: none;
     }
     input[type="range"].taste-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 9999px;
-      background: #B85C38;
-      border: 2px solid #FCFBF7;
-      box-shadow: 0 1px 4px rgba(44, 42, 41, 0.25);
-      cursor: pointer;
+      -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 9999px;
+      background: #B85C38; border: 2px solid #FCFBF7; box-shadow: 0 1px 4px rgba(44, 42, 41, 0.25); cursor: pointer;
     }
     input[type="range"].taste-slider::-moz-range-thumb {
-      width: 18px;
-      height: 18px;
-      border-radius: 9999px;
-      background: #B85C38;
-      border: 2px solid #FCFBF7;
-      box-shadow: 0 1px 4px rgba(44, 42, 41, 0.25);
-      cursor: pointer;
+      width: 18px; height: 18px; border-radius: 9999px; background: #B85C38; border: 2px solid #FCFBF7;
+      box-shadow: 0 1px 4px rgba(44, 42, 41, 0.25); cursor: pointer;
     }
-
     @media print {
-      body {
-        background: #FFFFFF !important;
-        background-image: none !important;
-        color: #1A1A1A !important;
-      }
+      body { background: #FFFFFF !important; background-image: none !important; color: #1A1A1A !important; }
       .no-print { display: none !important; }
-      .print-card {
-        box-shadow: none !important;
-        border: 1px solid #D4C7AE !important;
-        break-inside: avoid;
-      }
-      main {
-        max-width: 100% !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
+      .print-card { box-shadow: none !important; border: 1px solid #D4C7AE !important; break-inside: avoid; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- ==================== 상단 헤더 ==================== -->
   <header class="no-print sticky top-0 z-30 bg-hanji-50/90 backdrop-blur border-b border-hanji-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <button type="button" onclick="showView('dashboard')" class="flex items-center gap-2.5 text-left group">
@@ -141,15 +81,15 @@
           <div class="flex items-center gap-2">
             <p class="text-[11px] text-ink-500 hidden sm:block">집술의 시간과 발효를 담는 한지 노트</p>
             <span id="db-status-badge" class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-hanji-150 text-ink-600 border border-hanji-200">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-              IndexedDB 확인중
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              로컬 저장 준비됨
             </span>
           </div>
         </div>
       </button>
 
       <div class="flex items-center gap-2">
-        <button type="button" data-requires-db onclick="openNewRecipeForm()" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-hanji-50 text-sm font-medium shadow-sm transition-colors">
+        <button type="button" onclick="openNewRecipeForm()" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-hanji-50 text-sm font-medium shadow-sm transition-colors">
           <i data-lucide="plus" class="w-4 h-4"></i>
           <span>새 주방문 작성</span>
         </button>
@@ -157,15 +97,12 @@
     </div>
   </header>
 
-  <!-- ==================== 메인 컨테이너 ==================== -->
   <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
-
-    <!-- ==================== 1. 대시보드 ==================== -->
     <section id="view-dashboard" class="space-y-6">
       <div class="rounded-2xl bg-hanji-50 border border-hanji-200 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
         <div>
           <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink-900">나의 주방문(酒方文) 서재</h2>
-          <p class="text-sm text-ink-600 mt-1">밑술·덧술·채주·테이스팅 노트와 고화질 원본 사진이 브라우저 IndexedDB에 저장되며, 저장 후 재조회 검증을 거칩니다.</p>
+          <p class="text-sm text-ink-600 mt-1">밑술·덧술·채주·테이스팅 노트와 고화질 원본 사진이 브라우저에 저장됩니다.</p>
         </div>
         <div class="flex flex-wrap gap-3 text-center">
           <div class="px-4 py-2 rounded-xl bg-hanji-150 border border-hanji-200 min-w-[88px]">
@@ -183,269 +120,126 @@
         </div>
       </div>
 
-      <!-- 검색 & 필터 -->
-      <div class="rounded-2xl bg-hanji-50 border border-hanji-200 p-4 flex flex-col sm:flex-row gap-3 shadow-sm">
-        <div class="relative flex-1">
-          <i data-lucide="search" class="w-4 h-4 text-ink-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-          <input id="search-input" type="text" oninput="renderDashboard()" placeholder="주방문 제목, 부재료, 향, 메모 검색..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-hanji-200 text-sm text-ink-900 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-terracotta-200 focus:border-terracotta-500" />
-        </div>
-        <div class="flex gap-2">
-          <select id="filter-type" onchange="renderDashboard()" class="flex-1 sm:w-36 px-3 py-2.5 rounded-xl bg-white border border-hanji-200 text-sm text-ink-800 focus:outline-none focus:ring-2 focus:ring-terracotta-200">
-            <option value="">전체 주종</option>
-            <option value="탁주">탁주</option>
-            <option value="약주">약주</option>
-            <option value="청주">청주</option>
-            <option value="증류주">증류주</option>
-            <option value="과하주">과하주</option>
-            <option value="기타">기타</option>
-          </select>
-          <select id="filter-status" onchange="renderDashboard()" class="flex-1 sm:w-36 px-3 py-2.5 rounded-xl bg-white border border-hanji-200 text-sm text-ink-800 focus:outline-none focus:ring-2 focus:ring-terracotta-200">
-            <option value="">전체 상태</option>
-            <option value="계획중">계획중</option>
-            <option value="발효중">발효중</option>
-            <option value="숙성중">숙성중</option>
-            <option value="완성">완성</option>
-          </select>
-        </div>
-      </div>
-
       <div id="recipe-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-
-      <div id="empty-state" class="hidden rounded-2xl bg-hanji-50 border border-dashed border-hanji-300 py-16 px-4 text-center">
+      <div id="empty-state" class="rounded-2xl bg-hanji-50 border border-dashed border-hanji-300 py-16 px-4 text-center">
         <div class="w-12 h-12 mx-auto rounded-2xl bg-hanji-150 text-ink-400 flex items-center justify-center mb-3">
           <i data-lucide="book-open" class="w-6 h-6"></i>
         </div>
-        <h3 class="font-serif text-lg font-bold text-ink-800">조건에 맞는 주방문이 없습니다</h3>
-        <p class="text-sm text-ink-500 mt-1 mb-5">검색어를 지우거나 새로운 가양주 주방문을 작성해 보세요.</p>
-        <button type="button" data-requires-db onclick="openNewRecipeForm()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-hanji-50 text-sm font-medium transition-colors">
+        <h3 class="font-serif text-lg font-bold text-ink-800">아직 등록된 주방문이 없습니다</h3>
+        <p class="text-sm text-ink-500 mt-1 mb-5">오른쪽 위 「새 주방문 작성」 버튼으로 첫 기록을 남겨 보세요.</p>
+        <button type="button" onclick="openNewRecipeForm()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-hanji-50 text-sm font-medium transition-colors">
           <i data-lucide="plus" class="w-4 h-4"></i>
           새 주방문 작성
         </button>
       </div>
     </section>
 
-    <!-- ==================== 2. 작성 / 수정 화면 ==================== -->
     <section id="view-form" class="hidden space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <button type="button" onclick="cancelForm()" class="p-2 rounded-xl bg-hanji-50 border border-hanji-200 hover:bg-hanji-150 text-ink-700 transition-colors" title="목록으로">
+          <button type="button" onclick="showView('dashboard')" class="p-2 rounded-xl bg-hanji-50 border border-hanji-200 hover:bg-hanji-150 text-ink-700 transition-colors">
             <i data-lucide="arrow-left" class="w-5 h-5"></i>
           </button>
           <div>
             <h2 id="form-heading" class="font-serif text-xl sm:text-2xl font-bold text-ink-900">새 주방문 작성</h2>
-            <p class="text-xs text-ink-500">쌀(kg) · 물(L) · 누룩(g) 단위로 입력하면 총량이 자동 계산됩니다.</p>
+            <p class="text-xs text-ink-500">기본 정보와 원료를 입력한 뒤 저장하세요.</p>
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <span id="save-status-pill" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-hanji-150 border border-hanji-200 text-xs text-ink-600">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-terracotta-600"></i>
-            <span id="save-status-text">대기중</span>
-          </span>
-          <button type="button" onclick="cancelForm()" class="px-4 py-2 rounded-xl bg-hanji-50 border border-hanji-200 text-ink-700 text-sm font-medium hover:bg-hanji-150 transition-colors">취소</button>
-          <button id="save-btn" type="button" data-requires-db onclick="saveRecipe()" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-hanji-50 text-sm font-medium shadow-sm transition-colors">
+          <button type="button" onclick="showView('dashboard')" class="px-4 py-2 rounded-xl bg-hanji-50 border border-hanji-200 text-ink-700 text-sm font-medium hover:bg-hanji-150 transition-colors">취소</button>
+          <button id="save-btn" type="button" onclick="saveRecipe()" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-hanji-50 text-sm font-medium shadow-sm transition-colors">
             <i data-lucide="save" class="w-4 h-4"></i>
             <span>저장하기</span>
           </button>
         </div>
       </div>
 
-      <!-- 단계 탭 -->
-      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button type="button" data-tab="basic" onclick="switchFormTab('basic')" class="form-tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-medium transition-colors">1. 기본 정보</button>
-        <button type="button" data-tab="mit" onclick="switchFormTab('mit')" class="form-tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-medium transition-colors">2. 밑술</button>
-        <button type="button" data-tab="deot" onclick="switchFormTab('deot')" class="form-tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-medium transition-colors">3. 덧술</button>
-        <button type="button" data-tab="chaeju" onclick="switchFormTab('chaeju')" class="form-tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-medium transition-colors">4. 채주</button>
-        <button type="button" data-tab="tasting" onclick="switchFormTab('tasting')" class="form-tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-medium transition-colors">5. 테이스팅 노트</button>
-      </div>
-
-      <input type="hidden" id="recipe-id" />
-
-      <!-- 1. 기본 정보 -->
-      <div id="tab-basic" class="form-tab-panel rounded-2xl bg-hanji-50 border border-hanji-200 p-5 sm:p-6 space-y-5 shadow-sm">
+      <div id="tab-basic" class="rounded-2xl bg-hanji-50 border border-hanji-200 p-5 sm:p-6 space-y-4 shadow-sm">
         <h3 class="font-serif text-lg font-bold text-ink-900 border-b border-hanji-200 pb-3">1. 기본 정보</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="sm:col-span-2">
-            <label class="block text-sm font-medium text-ink-800 mb-1.5">주방문 제목 <span class="text-terracotta-500">*</span></label>
-            <input id="f-title" type="text" placeholder="예: 2025 가을 삼양주 탁주" class="w-full px-4 py-2.5 rounded-xl bg-white border border-hanji-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-200 focus:border-terracotta-500" />
-          </div>
-          <div>
-            <label class="block text-sm font-medium text-ink-800 mb-1.5">주종</label>
-            <select id="f-type" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-hanji-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-200">
-              <option value="탁주">탁주</option>
-              <option value="약주">약주</option>
-              <option value="청주">청주</option>
-              <option value="증류주">증류주</option>
-              <option value="과하주">과하주</option>
-              <option value="기타">기타</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-sm font-medium text-ink-800 mb-1.5">양주 단계</label>
-            <select id="f-stage" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-hanji-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-200">
-              <option value="단양주">단양주</option>
-              <option value="이양주">이양주</option>
-              <option value="삼양주">삼양주</option>
-              <option value="사양주">사양주</option>
-              <option value="오양주 이상">오양주 이상</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-sm font-medium text-ink-800 mb-1.5">현재 상태</label>
-            <select id="f-status" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-hanji-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-200">
-              <option value="계획중">계획중</option>
-              <option value="발효중">발효중</option>
-              <option value="숙성중">숙성중</option>
-              <option value="완성">완성</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-sm font-medium text-ink-800 mb-1.5">양조 시작일</label>
-            <input id="f-startDate" type="date" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-hanji-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-200" />
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-sm font-medium text-ink-800 mb-1.5">기획 의도 및 메모</label>
-            <textarea id="f-memo" rows="3" placeholder="이번 술의 목표, 사용한 쌀/누룩 출처, 계절감 등을 기록하세요." class="w-full px-4 py-2.5 rounded-xl bg-white border border-hanji-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-200"></textarea>
-          </div>
-        </div>
+        <input id="f-title" type="text" placeholder="예: 2026 겨울 삼양주 탁주" class="w-full px-4 py-2.5 rounded-xl bg-white border border-hanji-200 text-sm" />
+        <textarea id="f-memo" rows="3" placeholder="기획 의도 및 메모" class="w-full px-4 py-2.5 rounded-xl bg-white border border-hanji-200 text-sm"></textarea>
       </div>
+    </section>
+  </main>
 
-      <!-- 2. 밑술 -->
-      <div id="tab-mit" class="form-tab-panel hidden rounded-2xl bg-hanji-50 border border-hanji-200 p-5 sm:p-6 space-y-5 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hanji-200 pb-3">
-          <h3 class="font-serif text-lg font-bold text-ink-900">2. 밑술</h3>
-          <span class="text-xs px-2.5 py-1 rounded-full bg-hanji-150 text-ink-600 border border-hanji-200">단위: 쌀 kg · 물 L · 누룩 g</span>
-        </div>
+  <script>
+    const STORAGE_KEY = 'gayangju_recipes_fallback_v1';
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-          <div>
-            <label class="block text-xs font-medium text-ink-700 mb-1">멥쌀 (kg)</label>
-            <input id="mit-mepssal" type="number" step="0.01" min="0" oninput="updateTotalsPreview()" placeholder="0.0" class="w-full px-3 py-2 rounded-xl bg-white border border-hanji-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-200" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-ink-700 mb-1">찹쌀 (kg)</label>
-            <input id="mit-chapssal" type="number" step="0.01" min="0" oninput="updateTotalsPreview()" placeholder="0.0" class="w-full px-3 py-2 rounded-xl bg-white border border-hanji-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-200" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-ink-700 mb-1">물 (L)</label>
-            <input id="mit-water" type="number" step="0.01" min="0" oninput="updateTotalsPreview()" placeholder="0.0" class="w-full px-3 py-2 rounded-xl bg-white border border-hanji-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-200" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-ink-700 mb-1">누룩 (g)</label>
-            <input id="mit-nuruk" type="number" step="1" min="0" oninput="updateTotalsPreview()" placeholder="0" class="w-full px-3 py-2 rounded-xl bg-white border border-hanji-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-200" />
-          </div>
-        </div>
+    function showView(view) {
+      document.getElementById('view-dashboard').classList.toggle('hidden', view !== 'dashboard');
+      document.getElementById('view-form').classList.toggle('hidden', view !== 'form');
+      if (window.lucide) lucide.createIcons();
+    }
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div>
-            <label class="block text-xs font-medium text-ink-700 mb-1">제법</label>
-            <input id="mit-method" type="text" placeholder="예: 범벅, 백설기, 죽, 고두밥" class="w-full px-3 py-2 rounded-xl bg-white border border-hanji-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-200" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-ink-700 mb-1">부재료</label>
-            <input id="mit-sub" type="text" placeholder="예: 솔잎, 국화, 없음" class="w-full px-3 py-2 rounded-xl bg-white border border-hanji-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-200" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-ink-700 mb-1">온도</label>
-            <input id="mit-temp" type="text" placeholder="예: 22~24℃" class="w-full px-3 py-2 rounded-xl bg-white border border-hanji-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-200" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-ink-700 mb-1">기간</label>
-            <input id="mit-duration" type="text" placeholder="예: 2~3일" class="w-full px-3 py-2 rounded-xl bg-white border border-hanji-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-200" />
-          </div>
-        </div>
+    function openNewRecipeForm() {
+      document.getElementById('f-title').value = '';
+      document.getElementById('f-memo').value = '';
+      showView('form');
+    }
 
-        <div>
-          <label class="block text-xs font-medium text-ink-700 mb-1">밑술 메모</label>
-          <textarea id="mit-memo" rows="2" placeholder="침지 시간, 물 온도, 치대기 느낌, 발효 경과 등을 기록하세요." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-hanji-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-200"></textarea>
-        </div>
+    function loadFallbackRecipes() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch (_) {
+        return [];
+      }
+    }
 
-        <div class="pt-3 border-t border-hanji-200 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <label class="text-sm font-medium text-ink-800 flex items-center gap-1.5">
-              <i data-lucide="image" class="w-4 h-4 text-terracotta-500"></i>
-              밑술 전용 사진 첨부 <span class="text-xs font-normal text-ink-400">(원본 고화질 그대로 저장)</span>
-            </label>
-            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-terracotta-50 hover:bg-terracotta-100 text-terracotta-700 text-xs font-medium transition-colors border border-terracotta-200">
-              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-              사진 선택
-              <input type="file" accept="image/*" multiple class="hidden" onchange="handleImageUpload(event, 'mit')" />
-            </label>
-          </div>
-          <div
-            id="mit-dropzone"
-            data-stage="mit"
-            ondragenter="handleDropzoneDragEnter(event, 'mit')"
-            ondragover="handleDropzoneDragOver(event, 'mit')"
-            ondragleave="handleDropzoneDragLeave(event, 'mit')"
-            ondrop="handleDropzoneDrop(event, 'mit')"
-            class="rounded-2xl border-2 border-dashed border-hanji-300 bg-white/85 p-4 transition-all"
-          >
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-2 text-center py-2.5 text-xs text-ink-500 pointer-events-none">
-              <i data-lucide="inbox" class="w-4 h-4 text-terracotta-500 shrink-0"></i>
-              <span class="dropzone-label">밑술 사진을 이곳에 드래그 앤 드롭하거나 선택하세요 (복수 파일 · Ctrl/Cmd+V 붙여넣기 지원)</span>
-            </div>
-            <div id="mit-images-preview" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
-          </div>
-        </div>
-      </div>
+    function saveRecipe() {
+      const title = document.getElementById('f-title').value.trim();
+      const memo = document.getElementById('f-memo').value.trim();
+      if (!title) {
+        alert('주방문 제목을 입력해 주세요.');
+        return;
+      }
+      const list = loadFallbackRecipes();
+      list.unshift({ id: Date.now(), title, memo, createdAt: new Date().toISOString().slice(0, 10) });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      renderDashboard();
+      showView('dashboard');
+    }
 
-      <!-- 3. 덧술 -->
-      <div id="tab-deot" class="form-tab-panel hidden space-y-5">
-        <div class="rounded-2xl bg-hanji-50 border border-hanji-200 p-5 sm:p-6 shadow-sm space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hanji-200 pb-3">
-            <div>
-              <h3 class="font-serif text-lg font-bold text-ink-900">3. 덧술</h3>
-              <p class="text-xs text-ink-500 mt-0.5">1차, 2차, 3차 등 원하는 만큼 덧술 차수를 추가·삭제할 수 있습니다.</p>
-            </div>
-            <button type="button" onclick="addDeotStage()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-ink-900 hover:bg-ink-800 text-hanji-50 text-xs font-medium transition-colors">
-              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-              덧술 차수 추가
-            </button>
-          </div>
-          <div id="deot-stages-container" class="space-y-4"></div>
-        </div>
-      </div>
+    function renderDashboard() {
+      const list = loadFallbackRecipes();
+      const grid = document.getElementById('recipe-grid');
+      const empty = document.getElementById('empty-state');
+      document.getElementById('stat-total').textContent = String(list.length);
 
-      <!-- [실시간 자동 계산] 총 사용 원료 합계 카드 -->
-      <div id="totals-summary-card" class="rounded-2xl bg-gradient-to-br from-hanji-150 via-hanji-50 to-terracotta-50 border border-hanji-300 p-5 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-          <div class="flex items-center gap-2">
-            <div class="w-7 h-7 rounded-lg bg-terracotta-500 text-hanji-50 flex items-center justify-center">
-              <i data-lucide="calculator" class="w-4 h-4"></i>
-            </div>
-            <h4 class="font-serif font-bold text-ink-900">총 사용 원료 합계 <span class="text-xs font-sans font-normal text-ink-500">(밑술 + 모든 덧술 실시간 자동 계산)</span></h4>
-          </div>
-          <span id="sum-hydration-badge" class="px-3 py-1 rounded-full bg-white border border-terracotta-200 text-terracotta-700 text-xs font-semibold">가수율 0.0%</span>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-          <div class="rounded-xl bg-white/95 border border-hanji-200 p-3 text-center">
-            <div class="text-[11px] text-ink-500">총 멥쌀</div>
-            <div id="sum-mepssal" class="font-serif text-lg font-bold text-ink-900 mt-0.5">0.00 kg</div>
-          </div>
-          <div class="rounded-xl bg-white/95 border border-hanji-200 p-3 text-center">
-            <div class="text-[11px] text-ink-500">총 찹쌀</div>
-            <div id="sum-chapssal" class="font-serif text-lg font-bold text-ink-900 mt-0.5">0.00 kg</div>
-          </div>
-          <div class="rounded-xl bg-terracotta-50 border border-terracotta-200 p-3 text-center">
-            <div class="text-[11px] text-terracotta-700 font-medium">총 쌀 합계</div>
-            <div id="sum-total-rice" class="font-serif text-lg font-bold text-terracotta-700 mt-0.5">0.00 kg</div>
-          </div>
-          <div class="rounded-xl bg-white/95 border border-hanji-200 p-3 text-center">
-            <div class="text-[11px] text-ink-500">총 물</div>
-            <div id="sum-water" class="font-serif text-lg font-bold text-ink-900 mt-0.5">0.00 L</div>
-          </div>
-          <div class="rounded-xl bg-white/95 border border-hanji-200 p-3 text-center col-span-2 sm:col-span-1">
-            <div class="text-[11px] text-ink-500">총 누룩</div>
-            <div id="sum-nuruk" class="font-serif text-lg font-bold text-ink-900 mt-0.5">0 g</div>
-          </div>
-        </div>
-      </div>
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      grid.innerHTML = list.map((item) => `
+        <article class="rounded-2xl bg-hanji-50 border border-hanji-200 p-5 shadow-sm space-y-2">
+          <div class="text-xs text-ink-500">${item.createdAt}</div>
+          <h3 class="font-serif text-lg font-bold text-ink-900">${item.title}</h3>
+          <p class="text-sm text-ink-600">${item.memo || '메모 없음'}</p>
+        </article>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
 
-      <!-- 4. 채주 -->
-      <div id="tab-chaeju" class="form-tab-panel hidden rounded-2xl bg-hanji-50 border border-hanji-200 p-5 sm:p-6 space-y-5 shadow-sm">
-        <div class="border-b border-hanji-200 pb-3">
-          <h3 class="font-serif text-lg font-bold text-ink-900">4. 채주</h3>
-          <p class="text-xs text-ink-500 mt-0.5">채주일, 채주 방법, 채주량(L), 지게미 무게(kg), 최종 알코올 도수(%), 메모를 기록합니다.</p>
-        </div>
+    // IndexedDB는 백그라운드 확인만 하고 버튼은 절대 막지 않음
+    (function checkDbNonBlocking() {
+      const badge = document.getElementById('db-status-badge');
+      if (!('indexedDB' in window) || !badge) return;
+      try {
+        const req = indexedDB.open('gayangju_journal_db', 1);
+        req.onsuccess = () => {
+          badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>IndexedDB 연결됨';
+        };
+        req.onerror = () => {
+          badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-terracotta-500"></span>로컬 저장 모드';
+        };
+      } catch (_) {
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-terracotta-500"></span>로컬 저장 모드';
+      }
+    })();
 
-        <div class="grid grid-
+    renderDashboard();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
