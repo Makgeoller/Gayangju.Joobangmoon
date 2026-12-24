@@ -1,42 +1,477 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>내 홈페이지</title>
-    <style>
-      body {
-        margin: 0;
-        font-family: system-ui, -apple-system, sans-serif;
-        line-height: 1.6;
-        background: #f7f8fa;
-        color: #1f2937;
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>가양주 주방문 기록장</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --hanji: #f5efe3;
+      --paper: #fcfaf5;
+      --ink: #241f1b;
+      --muted: #6c6156;
+      --line: #dcd0bc;
+      --accent: #9f4629;
+      --accent-soft: #f5e6e0;
+      --sage: #385e47;
+      --warn: #a46418;
+      --shadow: 0 8px 24px rgba(36, 31, 27, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans KR", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(159, 70, 41, 0.06), transparent 42%),
+        radial-gradient(circle at 88% 10%, rgba(56, 94, 71, 0.06), transparent 40%),
+        var(--hanji);
+      line-height: 1.6;
+    }
+    h1, h2, h3, .serif { font-family: "Gowun Batang", serif; }
+    header {
+      position: sticky; top: 0; z-index: 30;
+      backdrop-filter: blur(8px);
+      background: rgba(252, 250, 245, 0.92);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 24px;
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand h1 { margin: 0; font-size: 1.25rem; letter-spacing: -0.02em; }
+    .badge {
+      font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
+      background: #e7f1ea; color: var(--sage); border: 1px solid rgba(56, 94, 71, 0.22);
+    }
+    .badge.warn { background: #fbf0e1; color: var(--warn); border-color: rgba(164, 100, 24, 0.25); }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, .btn {
+      font-family: inherit; font-size: 0.88rem; cursor: pointer;
+      border-radius: 9px; border: 1px solid var(--line);
+      background: var(--paper); color: var(--ink); padding: 8px 13px;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    button:hover, .btn:hover { border-color: var(--accent); background: #fff; }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button.primary:hover { background: #87391f; }
+    button.ghost { background: transparent; }
+    button.danger { color: #9a2c2c; border-color: #e4b9b9; background: #fff7f7; }
+
+    main { max-width: 1140px; margin: 24px auto 80px; padding: 0 20px; }
+    .toolbar {
+      display: grid; grid-template-columns: 1.6fr 1fr 1fr auto; gap: 10px;
+      background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+      padding: 14px; margin-bottom: 20px; box-shadow: var(--shadow);
+    }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+    .recipe-card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+      overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+    }
+    .recipe-cover {
+      height: 176px; background: linear-gradient(135deg, #ebe2d2, #dfd1b9);
+      position: relative; overflow: hidden;
+    }
+    .recipe-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .recipe-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.78rem; color: var(--muted); }
+    .chip { background: var(--hanji); border: 1px solid var(--line); padding: 2px 8px; border-radius: 999px; }
+    .recipe-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      background: var(--hanji); border-radius: 10px; padding: 9px; font-size: 0.8rem; text-align: center;
+    }
+    .recipe-stats strong { display: block; font-size: 0.96rem; color: var(--accent); }
+    .card-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
+
+    .panel {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+      padding: 22px; margin-bottom: 18px; box-shadow: var(--shadow);
+    }
+    .panel-head {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 16px;
+    }
+    .panel-head h2 { margin: 0; font-size: 1.15rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; font-weight: 500; }
+    input, select, textarea {
+      width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px;
+      background: #fff; color: var(--ink); font-family: inherit; font-size: 0.92rem;
+    }
+    textarea { min-height: 84px; resize: vertical; }
+
+    .totals-panel {
+      background: linear-gradient(180deg, #fbf7ef, #f3ead9);
+      border: 1px solid #d5c5a8; border-radius: 16px; padding: 18px 20px; margin-bottom: 18px;
+    }
+    .totals-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin-top: 12px; }
+    .total-box {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+      padding: 12px; text-align: center;
+    }
+    .total-box span { display: block; font-size: 0.78rem; color: var(--muted); }
+    .total-box strong { display: block; font-size: 1.25rem; color: var(--accent); margin-top: 2px; }
+
+    .mash-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 14px;
+      padding: 16px; margin-bottom: 14px;
+    }
+    .mash-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+
+    .dropzone {
+      margin-top: 14px; border: 2px dashed #cbbba0; border-radius: 14px;
+      padding: 18px; text-align: center; color: var(--muted); background: #fdfbf7;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .dropzone.dragover {
+      border-color: var(--accent); background: var(--accent-soft); color: var(--accent);
+      transform: scale(0.995);
+    }
+    .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; margin-top: 12px; }
+    .thumb-item { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 4/3; }
+    .thumb-item img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; display: block; }
+    .thumb-del {
+      position: absolute; top: 5px; right: 5px; padding: 2px 7px; font-size: 0.75rem;
+      border-radius: 999px; background: rgba(36, 31, 27, 0.78); color: #fff; border: none;
+    }
+
+    .balance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    .meter { height: 8px; background: #e8dfd0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .meter > i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+    .tag-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .tag-chip { font-size: 0.8rem; padding: 4px 10px; border-radius: 999px; background: var(--hanji); border: 1px solid var(--line); cursor: pointer; }
+    .tag-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .detail-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+    .detail-table th, .detail-table td { border-bottom: 1px solid var(--line); padding: 9px 10px; text-align: left; }
+    .detail-table th { color: var(--muted); width: 22%; font-weight: 500; }
+
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(20, 17, 15, 0.88);
+      display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 88vh; border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45); }
+    .toast {
+      position: fixed; bottom: 22px; right: 22px; z-index: 120;
+      background: var(--ink); color: #fff; padding: 11px 16px; border-radius: 10px;
+      font-size: 0.88rem; opacity: 0; transform: translateY(8px); transition: all 0.2s ease; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .hidden { display: none !important; }
+
+    @media (max-width: 780px) {
+      .toolbar { grid-template-columns: 1fr; }
+    }
+    @media print {
+      header, .no-print, .toast, .lightbox { display: none !important; }
+      body { background: #fff; }
+      main { max-width: none; margin: 0; padding: 0; }
+      .panel, .totals-panel, .mash-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>가양주 주방문 기록장</h1>
+      <span id="storageBadge" class="badge">저장소 확인 중...</span>
+    </div>
+    <div class="nav-actions no-print">
+      <button onclick="switchView('list')">목록</button>
+      <button class="primary" onclick="startNewRecipe()">새 주방문</button>
+      <button onclick="exportBackup()">백업 내보내기 (JSON)</button>
+      <label class="btn" style="margin:0;">백업 불러오기<input type="file" accept="application/json" class="hidden" onchange="importBackup(event)"></label>
+      <button onclick="window.print()">인쇄 / PDF</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 대시보드 목록 -->
+    <section id="listView">
+      <div class="toolbar no-print">
+        <input id="searchInput" placeholder="술 이름, 향 키워드, 메모 검색..." oninput="renderList()" />
+        <select id="filterType" onchange="renderList()">
+          <option value="">전체 주종</option>
+          <option value="탁주">탁주</option>
+          <option value="청주">청주</option>
+          <option value="약주">약주</option>
+          <option value="증류주">증류주</option>
+        </select>
+        <select id="filterStatus" onchange="renderList()">
+          <option value="">전체 상태</option>
+          <option value="발효중">발효중</option>
+          <option value="채주완료">채주완료</option>
+          <option value="숙성중">숙성중</option>
+          <option value="완성">완성</option>
+        </select>
+        <button onclick="resetFilters()">초기화</button>
+      </div>
+      <div id="recipeCards" class="cards"></div>
+    </section>
+
+    <!-- 작성 / 수정 에디터 -->
+    <section id="editorView" class="hidden">
+      <div class="tabs no-print" id="editorTabs">
+        <button class="tab-btn active" data-tab="basic" onclick="selectTab('basic')">1. 기본 정보</button>
+        <button class="tab-btn" data-tab="base" onclick="selectTab('base')">2. 밑술</button>
+        <button class="tab-btn" data-tab="mash" onclick="selectTab('mash')">3. 덧술</button>
+        <button class="tab-btn" data-tab="rack" onclick="selectTab('rack')">4. 채주</button>
+        <button class="tab-btn" data-tab="tasting" onclick="selectTab('tasting')">5. 테이스팅 노트</button>
+      </div>
+
+      <!-- 1. 기본 정보 -->
+      <div class="panel tab-pane" data-pane="basic">
+        <div class="panel-head"><h2>1. 기본 정보</h2></div>
+        <div class="grid-2">
+          <div><label>주방문 제목</label><input id="fTitle" placeholder="예: 2025 가을 삼양주 탁주" /></div>
+          <div><label>주종</label>
+            <select id="fType">
+              <option value="탁주">탁주</option>
+              <option value="청주">청주</option>
+              <option value="약주">약주</option>
+              <option value="증류주">증류주</option>
+            </select>
+          </div>
+          <div><label>양주 단계</label><input id="fStage" placeholder="예: 삼양주, 이양주, 단양주" /></div>
+          <div><label>상태</label>
+            <select id="fStatus">
+              <option value="발효중">발효중</option>
+              <option value="채주완료">채주완료</option>
+              <option value="숙성중">숙성중</option>
+              <option value="완성">완성</option>
+            </select>
+          </div>
+          <div><label>담금 시작일</label><input id="fStartDate" type="date" /></div>
+          <div><label>누룩 종류</label><input id="fNurukType" placeholder="예: 재래누룩, 개량누룩" /></div>
+        </div>
+      </div>
+
+      <!-- 2. 밑술 -->
+      <div class="panel tab-pane" data-pane="base">
+        <div class="panel-head"><h2>2. 밑술</h2></div>
+        <div class="grid-4">
+          <div><label>멥쌀 (kg)</label><input id="bNon" type="number" step="0.01" oninput="updateTotals()" /></div>
+          <div><label>찹쌀 (kg)</label><input id="bGlut" type="number" step="0.01" oninput="updateTotals()" /></div>
+          <div><label>물 (L)</label><input id="bWater" type="number" step="0.01" oninput="updateTotals()" /></div>
+          <div><label>누룩 (g)</label><input id="bNuruk" type="number" step="1" oninput="updateTotals()" /></div>
+        </div>
+        <div class="grid-2" style="margin-top:12px;">
+          <div><label>발효 온도 (℃)</label><input id="bTemp" placeholder="예: 24~26℃" /></div>
+          <div><label>발효 기간</label><input id="bPeriod" placeholder="예: 48시간" /></div>
+        </div>
+        <div style="margin-top:12px;"><label>밑술 제법 및 메모</label><textarea id="bMemo" placeholder="고두밥 찌기, 세척, 효모/누룩 상태 등"></textarea></div>
+        <div class="dropzone no-print" data-stage="base">밑술 사진을 여기에 드래그&amp;드롭하거나 클릭·붙여넣기(Ctrl/Cmd+V)하세요<input type="file" accept="image/*" multiple class="hidden" /></div>
+        <div class="thumbs" id="thumbs-base"></div>
+      </div>
+
+      <!-- 3. 덧술 -->
+      <div class="panel tab-pane" data-pane="mash">
+        <div class="panel-head">
+          <h2>3. 덧술 (다차수)</h2>
+          <button class="no-print" onclick="addMashRow()">+ 덧술 차수 추가</button>
+        </div>
+        <div id="mashContainer"></div>
+      </div>
+
+      <!-- 원료 총량 자동 계산 (덧술과 채주/테이스팅 사이) -->
+      <div class="totals-panel">
+        <div class="panel-head" style="margin-bottom:4px; border:none; padding-bottom:0;">
+          <h2>총 사용 원료 자동 계산 (밑술 + 전체 덧술)</h2>
+          <span class="chip">단위: 쌀 kg · 물 L · 누룩 g</span>
+        </div>
+        <div class="totals-grid">
+          <div class="total-box"><span>총 멥쌀</span><strong id="sumNon">0.00 kg</strong></div>
+          <div class="total-box"><span>총 찹쌀</span><strong id="sumGlut">0.00 kg</strong></div>
+          <div class="total-box"><span>총 쌀 합계</span><strong id="sumRice">0.00 kg</strong></div>
+          <div class="total-box"><span>총 물</span><strong id="sumWater">0.00 L</strong></div>
+          <div class="total-box"><span>총 누룩</span><strong id="sumNuruk">0 g</strong></div>
+          <div class="total-box"><span>가수율 (물/쌀)</span><strong id="sumRatio">0%</strong></div>
+        </div>
+      </div>
+
+      <!-- 4. 채주 -->
+      <div class="panel tab-pane" data-pane="rack">
+        <div class="panel-head"><h2>4. 채주</h2></div>
+        <div class="grid-4">
+          <div><label>채주일</label><input id="rDate" type="date" /></div>
+          <div><label>채주 방법</label><input id="rMethod" placeholder="자루, 채망, 용수, 압착 등" /></div>
+          <div><label>채주량 (L)</label><input id="rVolume" type="number" step="0.01" /></div>
+          <div><label>지게미 무게 (kg)</label><input id="rLees" type="number" step="0.01" /></div>
+        </div>
+        <div class="grid-2" style="margin-top:12px;">
+          <div><label>최종 알코올 도수 (%)</label><input id="rAbv" type="number" step="0.1" /></div>
+          <div><label>비중 / 기타 수치</label><input id="rGravity" placeholder="예: 1.004" /></div>
+        </div>
+        <div style="margin-top:12px;"><label>채주 메모</label><textarea id="rMemo" placeholder="청주/탁주 분리 비율, 가수 여부, 여과 상태 등"></textarea></div>
+        <div class="dropzone no-print" data-stage="rack">채주 사진을 여기에 드래그&amp;드롭하거나 클릭·붙여넣기(Ctrl/Cmd+V)하세요<input type="file" accept="image/*" multiple class="hidden" /></div>
+        <div class="thumbs" id="thumbs-rack"></div>
+      </div>
+
+      <!-- 5. 테이스팅 노트 -->
+      <div class="panel tab-pane" data-pane="tasting">
+        <div class="panel-head"><h2>5. 테이스팅 노트</h2></div>
+        <div class="grid-2">
+          <div><label>별점 (1~5)</label><input id="tRating" type="number" min="1" max="5" step="0.5" value="4.5" /></div>
+          <div><label>직접 입력 향 키워드</label><input id="tAromaCustom" placeholder="예: 배꽃, 젖은 흙, 참나무" /></div>
+        </div>
+        <div style="margin-top:12px;">
+          <label>향 태그 프리셋</label>
+          <div class="tag-presets" id="aromaPresets"></div>
+        </div>
+        <div class="balance-grid" style="margin-top:16px;">
+          <div><label>단맛: <strong id="lblSweet">3</strong>/5</label><input id="bSweet" type="range" min="1" max="5" value="3" oninput="syncMeters()" /><div class="meter"><i id="mSweet"></i></div></div>
+          <div><label>산미: <strong id="lblAcid">3</strong>/5</label><input id="bAcid" type="range" min="1" max="5" value="3" oninput="syncMeters()" /><div class="meter"><i id="mAcid"></i></div></div>
+          <div><label>바디감: <strong id="lblBody">3</strong>/5</label><input id="bBody" type="range" min="1" max="5" value="3" oninput="syncMeters()" /><div class="meter"><i id="mBody"></i></div></div>
+          <div><label>여운: <strong id="lblFinish">3</strong>/5</label><input id="bFinish" type="range" min="1" max="5" value="3" oninput="syncMeters()" /><div class="meter"><i id="mFinish"></i></div></div>
+        </div>
+        <div style="margin-top:14px;"><label>종합 피드백 및 보완점</label><textarea id="tMemo" placeholder="다음 담금에서 조절할 온도, 가수율, 쌀 비율 등"></textarea></div>
+      </div>
+
+      <div class="nav-actions no-print" style="justify-content:flex-end;">
+        <button onclick="switchView('list')">취소</button>
+        <button class="primary" onclick="saveCurrentRecipe()">주방문 저장</button>
+      </div>
+    </section>
+
+    <!-- 상세 보기 -->
+    <section id="detailView" class="hidden"></section>
+  </main>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()"><img id="lightboxImg" alt="원본 사진" /></div>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const DB_NAME = 'gayangju_journal_db', STORE = 'recipes', LS_KEY = 'gayangju_journal_fallback_v1';
+    const AROMA_TAGS = ['곡물', '누룩', '과실', '사과/배', '꽃향', '발효산미', '우유/크림', '스모키', '허브'];
+    let db = null, usingFallback = false, recipes = [], editingId = null, activeTab = 'basic';
+    let stagePhotos = { base: [], rack: [] };
+    let selectedTags = new Set();
+    const dropCounters = new Map();
+
+    const SAMPLE = [{
+      id: 'sample-2025-autumn',
+      title: '2025 가을 삼양주 탁주',
+      type: '탁주', stage: '삼양주', status: '완성', startDate: '2025-10-12', nurukType: '재래누룩',
+      base: { non: 0.4, glut: 0, water: 0.8, nuruk: 120, temp: '25℃', period: '48시간', memo: '구멍떡 밑술로 발효세 확인', photos: [] },
+      mashes: [
+        { name: '1차 덧술', non: 0.6, glut: 0.6, water: 1.8, nuruk: 180, temp: '23℃', period: '72시간', memo: '고두밥 식힌 뒤 합침', photos: [] },
+        { name: '2차 덧술', non: 0, glut: 1.4, water: 2.1, nuruk: 100, temp: '21℃', period: '96시간', memo: '단맛 보강용 찹쌀 덧술', photos: [] }
+      ],
+      rack: { date: '2025-10-26', method: '삼베 자루 압착', volume: 5.2, lees: 1.6, abv: 15.5, gravity: '1.006', memo: '맑은 층 일부 분리 후 탁주 병입', photos: [] },
+      tasting: { rating: 4.5, tags: ['곡물', '사과/배', '발효산미'], customTag: '부드러운 쌀단내', sweet: 3, acid: 3, body: 4, finish: 4, memo: '냉장 2주 후 산미와 단맛의 균형이 좋음.' }
+    }];
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function openIndexedDb() {
+      return new Promise((resolve) => {
+        if (!window.indexedDB) return resolve(false);
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const d = e.target.result;
+          if (!d.objectStoreNames.contains(STORE)) d.createObjectStore(STORE, { keyPath: 'id' });
+        };
+        req.onsuccess = (e) => { db = e.target.result; resolve(true); };
+        req.onerror = () => resolve(false);
+      });
+    }
+
+    async function initStorage() {
+      const ok = await openIndexedDb();
+      if (ok) {
+        try {
+          const list = await new Promise((res, rej) => {
+            const tx = db.transaction(STORE, 'readonly').objectStore(STORE).getAll();
+            tx.onsuccess = () => res(tx.result || []);
+            tx.onerror = () => rej(tx.error);
+          });
+          recipes = list.length ? list : [...SAMPLE];
+          if (!list.length) for (const r of recipes) await putRecord(r);
+          document.getElementById('storageBadge').textContent = '자동 저장됨 (IndexedDB)';
+          return;
+        } catch (_) {}
       }
-      header, main, footer {
-        max-width: 820px;
-        margin: 0 auto;
-        padding: 24px;
+      usingFallback = true;
+      const raw = localStorage.getItem(LS_KEY);
+      recipes = raw ? JSON.parse(raw) : [...SAMPLE];
+      if (!raw) localStorage.setItem(LS_KEY, JSON.stringify(recipes));
+      const badge = document.getElementById('storageBadge');
+      badge.textContent = '자동 저장됨 (로컬 저장소)';
+      badge.classList.add('warn');
+    }
+
+    async function putRecord(item) {
+      if (!usingFallback && db) {
+        await new Promise((res, rej) => {
+          const tx = db.transaction(STORE, 'readwrite');
+          tx.objectStore(STORE).put(item);
+          tx.oncomplete = res;
+          tx.onerror = () => rej(tx.error);
+        });
+      } else {
+        try {
+          localStorage.setItem(LS_KEY, JSON.stringify(recipes));
+        } catch (err) {
+          showToast('로컬 저장소 용량 한도 초과 — JSON 백업을 권장합니다.');
+          throw err;
+        }
       }
-      .card {
-        background: #fff;
-        border-radius: 12px;
-        padding: 28px;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    async function deleteRecord(id) {
+      recipes = recipes.filter(r => r.id !== id);
+      if (!usingFallback && db) {
+        await new Promise((res, rej) => {
+          const tx = db.transaction(STORE, 'readwrite');
+          tx.objectStore(STORE).delete(id);
+          tx.oncomplete = res;
+          tx.onerror = () => rej(tx.error);
+        });
+      } else {
+        localStorage.setItem(LS_KEY, JSON.stringify(recipes));
       }
-    </style>
-  </head>
-  <body>
-    <header>
-      <h1>내 홈페이지</h1>
-    </header>
-    <main>
-      <section class="card">
-        <h2>안녕하세요</h2>
-        <p>HTML 파일 하나로 만든 첫 페이지입니다.</p>
-      </section>
-    </main>
-    <footer>
-      <small>© 2026 내 홈페이지</small>
-    </footer>
-  </body>
-</html>
+    }
+
+    function computeRecipeTotals(r) {
+      const stages = [r.base, ...(r.mashes || [])].filter(Boolean);
+      const non = stages.reduce((s, x) => s + (parseFloat(x.non) || 0), 0);
+      const glut = stages.reduce((s, x) => s + (parseFloat(x.glut) || 0), 0);
+      const water = stages.reduce((s, x) => s + (parseFloat(x.water) || 0), 0);
+      const nuruk = stages.reduce((s, x) => s + (parseFloat(x.nuruk) || 0), 0);
+      const rice = non + glut;
+      const ratio = rice > 0 ? Math.round((water / rice) * 100) : 0;
+      return { non, glut, rice, water, nuruk, ratio };
+    }
+
+    function firstPhoto(r) {
+      if (r.base?.photos?.[0]) return r.base.photos[0];
+      for (const m of (r.mashes || [])) if (m.photos?.[0]) return m.photos[0];
+      return r.rack?.photos?.[0] || '';
+    }
+
+    function renderList() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const ft = document.getElementById('filterType').value;
+      const fs = document.getElementById('filterStatus').value;
+      const list = recipes.filter(r => {
+        if (ft && r.type !== ft) return false;
+        if (fs && r.status !== fs) return false;
+        if (!q) return true;
+        const blob = [r.title, r.stage, r.tasting?.customTag, r.tasting?.memo, ...(r.tasting?.tags || [])].join(' ').toLowerCase();
+        return blob.includes(q);
+      });
+      const box = document.get
